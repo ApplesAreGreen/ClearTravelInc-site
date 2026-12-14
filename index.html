@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clear Travel Inc. — AI-Powered Consular Intelligence & Visa Document Verification</title>
+  <meta name="description" content="Institutional-grade AI visa processing, forensic document authenticity verification, and 360-degree applicant intelligence built for embassies, consulates, and ministries of foreign affairs." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060D1A',
+              900: '#091324',
+              800: '#0F1D36',
+              700: '#162848',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural grid for sovereign dark sections */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .bg-arch-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(15, 29, 54, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 29, 54, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Smooth accordion transition */
+    .accordion-content {
+      transition: max-height 0.28s ease, opacity 0.28s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Emblem & Wordmark -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center shadow-sm group-hover:bg-blue-600 transition-colors">
+            <!-- Custom Geometric Emblem SVG -->
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L3 6.5V12c0 5.25 3.84 9.74 9 11 5.16-1.26 9-5.75 9-11V6.5L12 2z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8.5 12.2l2.3 2.3 4.8-5.2" stroke-linecap="round" stroke-linejoin="round" stroke="#60A5FA" stroke-width="2.2" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-navy-900 leading-none">
+              Clear Travel <span class="text-blue-600">Inc.</span>
+            </span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5">
+              Consular Intelligence
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#platform" class="hover:text-navy-900 transition-colors">Platform</a>
+          <a href="#inspector" class="hover:text-navy-900 transition-colors">Live Inspector</a>
+          <a href="#workflow" class="hover:text-navy-900 transition-colors">Workflow</a>
+          <a href="#jurisdictions" class="hover:text-navy-900 transition-colors">Jurisdictions</a>
+          <a href="#security" class="hover:text-navy-900 transition-colors">Security</a>
+          <a href="#faq" class="hover:text-navy-900 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#workflow" class="px-3.5 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 rounded-lg hover:bg-slate-100 transition-colors">
+            Applicant Portal Flow
+          </a>
+          <button
+            type="button"
+            onclick="openBriefingModal()"
+            class="px-4 py-2.5 text-sm font-semibold text-white bg-navy-900 hover:bg-blue-600 rounded-lg shadow-sm transition-all flex items-center gap-2"
+          >
+            <span>Request Diplomatic Briefing</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Menu"
+          class="lg:hidden p-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors"
+        >
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#platform" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Platform</a>
+      <a href="#inspector" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Live Inspector</a>
+      <a href="#workflow" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Workflow</a>
+      <a href="#jurisdictions" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Jurisdictions</a>
+      <a href="#security" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Security</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">FAQ</a>
+      <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+        <a href="#workflow" onclick="toggleMobileMenu()" class="w-full text-center px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg">
+          Applicant Portal Flow
+        </a>
+        <button
+          type="button"
+          onclick="toggleMobileMenu(); openBriefingModal();"
+          class="w-full px-4 py-2.5 text-sm font-semibold text-white bg-navy-900 hover:bg-blue-600 rounded-lg"
+        >
+          Request Diplomatic Briefing
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section class="relative bg-navy-900 bg-arch-grid text-white overflow-hidden">
+    <!-- Ambient executive glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-blue-600/15 blur-3xl rounded-full"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Hero Left Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Eyebrow Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-blue-400/30 text-blue-300 font-mono text-xs tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            AI-Native Consular Infrastructure · Schengen Ready
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] tracking-tight text-white">
+            Verify every visa dossier before it reaches the consular desk.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Clear Travel Inc. gives embassies, consulates, and ministries of foreign affairs an AI-powered intake and forensic verification engine. Applicants upload documents digitally; our backend authenticates every file and delivers a complete 360° applicant profile—while <span class="text-white font-medium">final adjudication remains 100% with your consular officers</span>.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <button
+              type="button"
+              onclick="openBriefingModal()"
+              class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-950/50 transition-all flex items-center justify-center gap-2"
+            >
+              <span>Schedule a Consular Briefing</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <a
+              href="#inspector"
+              class="px-6 py-3.5 rounded-xl bg-navy-800/90 hover:bg-navy-700 border border-slate-700 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M9 9h6M9 13h6M9 17h4" stroke-linecap="round" />
+              </svg>
+              <span>Try Interactive Inspector</span>
+            </a>
+          </div>
+
+          <!-- Compliance & Sovereignty Trust Strip -->
+          <div class="pt-6 border-t border-slate-800/90 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-300">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>GDPR & EU Residency</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>ISO/IEC 27001 Ready</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>EU VIS / VAP Compatible</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>100% Human Adjudication</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Floating Verified Dossier Snapshot Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-navy-800/90 backdrop-blur-md border border-slate-700/80 shadow-2xl overflow-hidden">
+            <!-- Card Top Header -->
+            <div class="px-5 py-4 bg-navy-950/70 border-b border-slate-700/70 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="font-mono text-xs text-slate-300 tracking-wide">DOSSIER #SCH-2026-88419</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-medium">
+                SCHENGEN TYPE C
+              </span>
+            </div>
+
+            <!-- Applicant Summary -->
+            <div class="p-5 space-y-5">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Applicant Profile</p>
+                  <h3 class="font-display font-bold text-lg text-white mt-0.5">Elena Rostova</h3>
+                  <p class="text-xs text-slate-400">Short-Stay · France / Netherlands · 14 Days</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11px] font-mono uppercase text-slate-400">Authenticity</p>
+                  <p class="font-mono font-bold text-2xl text-emerald-400">99.4%</p>
+                </div>
+              </div>
+
+              <!-- MRZ Strip -->
+              <div class="p-3 rounded-xl bg-navy-950/80 border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed overflow-x-auto">
+                <div class="text-slate-500 text-[10px] mb-1">ICAO 9303 MRZ CHECKSUM · VALID</div>
+                <div>P&lt;GBRROSTOVA&lt;&lt;ELENA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+                <div>5482910348GBR9104127F3108224&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;08</div>
+              </div>
+
+              <!-- Real-time Verification Checks -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-navy-900/80 border border-slate-700/60">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="text-xs sm:text-sm text-slate-200">Biometric Passport MRZ Valid</span>
+                  </div>
+                  <span class="font-mono text-[11px] text-emerald-400">VERIFIED</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-navy-900/80 border border-slate-700/60">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="text-xs sm:text-sm text-slate-200">Bank Statement PDF Integrity</span>
+                  </div>
+                  <span class="font-mono text-[11px] text-emerald-400">0 EDITS</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-navy-900/80 border border-slate-700/60">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="text-xs sm:text-sm text-slate-200">Travel Medical Insurance (€30k+)</span>
+                  </div>
+                  <span class="font-mono text-[11px] text-emerald-400">ACTIVE</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-navy-900/80 border border-slate-700/60">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="text-xs sm:text-sm text-slate-200">Employer Registry Matched</span>
+                  </div>
+                  <span class="font-mono text-[11px] text-emerald-400">CONFIRMED</span>
+                </div>
+              </div>
+
+              <!-- Sovereign Notice -->
+              <div class="pt-2 border-t border-slate-700/70 flex items-center justify-between text-[11px] text-slate-400">
+                <span>AI Pre-Screening Complete · 1.8s</span>
+                <span class="text-blue-300 font-medium">Awaiting Consular Officer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. IMPACT METRICS BAR                                                 -->
+  <!-- ===================================================================== -->
+  <section class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">Up to 70%</div>
+          <div class="text-sm font-medium text-slate-600 mt-1">Faster Consular File Triage</div>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-blue-600">99.2%</div>
+          <div class="text-sm font-medium text-slate-600 mt-1">Forensic Anomaly Detection</div>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">29</div>
+          <div class="text-sm font-medium text-slate-600 mt-1">Schengen States at Launch</div>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-600">100%</div>
+          <div class="text-sm font-medium text-slate-600 mt-1">Sovereign Decision Control</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. INTERACTIVE CONSULAR WORKBENCH PREVIEW ("LIVE INSPECTOR")          -->
+  <!-- ===================================================================== -->
+  <section id="inspector" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+          Interactive Consular Workbench
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">
+          Inspect AI-verified dossiers in seconds.
+        </h2>
+        <p class="text-slate-600 mt-3 text-base sm:text-lg">
+          Select an applicant below, click any uploaded document to inspect backend forensic checks, and test human-in-the-loop consular actions.
+        </p>
+      </div>
+
+      <!-- Applicant Switcher Tabs -->
+      <div class="grid sm:grid-cols-3 gap-3 mb-6" id="dossierTabs">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <!-- Workbench Container -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 shadow-xl overflow-hidden">
+        <!-- Workbench Top Bar -->
+        <div class="bg-navy-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-navy-800 border border-slate-700 text-blue-300" id="wbDossierId">
+              DOSSIER #SCH-2026-88419
+            </span>
+            <span class="text-xs text-slate-300 hidden sm:inline">Clear Travel Consular OS v2.4 · Read-Only Demo</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-slate-300 font-mono">HUMAN-IN-THE-LOOP AUDIT ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- 3-Column Workbench Body -->
+        <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+
+          <!-- LEFT COLUMN: 360° Applicant Profile -->
+          <div class="lg:col-span-3 p-5 bg-white space-y-5" id="wbProfileCol">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- MIDDLE COLUMN: Clickable Uploaded Documents + Forensic Inspector -->
+          <div class="lg:col-span-5 p-5 bg-slate-50/60 space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-700">
+                  Uploaded Documents
+                </h3>
+                <span class="text-xs text-slate-500">Click to inspect forensics</span>
+              </div>
+              <div class="space-y-2" id="wbDocList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Forensic Inspector Panel -->
+            <div class="rounded-xl bg-white border border-slate-200 p-4 shadow-sm" id="wbForensicPanel">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: AI Consular Brief & Decision Controls -->
+          <div class="lg:col-span-4 p-5 bg-white flex flex-col justify-between space-y-5">
+            <div class="space-y-5" id="wbBriefCol">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Consular Officer Action Controls -->
+            <div class="pt-4 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                  Sovereign Officer Decision
+                </span>
+                <span class="text-[11px] text-slate-400">Logged to Audit Trail</span>
+              </div>
+              <div class="grid grid-cols-1 gap-2">
+                <button
+                  type="button"
+                  onclick="logOfficerDecision('Approved for Biometrics & Visa Issuance', 'emerald')"
+                  class="w-full py-2.5 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Approve for Biometrics</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onclick="logOfficerDecision('Requested Additional Proof from Applicant', 'amber')"
+                    class="py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-semibold transition-colors"
+                  >
+                    Request Proof
+                  </button>
+                  <button
+                    type="button"
+                    onclick="logOfficerDecision('Escalated to Consular Fraud Desk', 'rose')"
+                    class="py-2 px-3 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 text-xs font-semibold transition-colors"
+                  >
+                    Escalate to Fraud Desk
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Audit Log Box -->
+              <div id="auditLogBox" class="hidden p-3 rounded-lg bg-slate-900 text-slate-200 font-mono text-[11px] leading-relaxed">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. DUAL-SIDED ARCHITECTURE / HOW IT WORKS                             -->
+  <!-- ===================================================================== -->
+  <section id="workflow" class="py-16 sm:py-24 bg-slate-50 bg-arch-grid-light border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+            Dual-Sided Architecture
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">
+            From applicant upload to sovereign decision.
+          </h2>
+          <p class="text-slate-600 mt-3 text-base sm:text-lg">
+            One unified pipeline that eliminates incomplete submissions for applicants while delivering forensically verified intelligence to consular desks.
+          </p>
+        </div>
+
+        <!-- View Toggle -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300/70 self-start">
+          <button
+            type="button"
+            id="btnConsulateView"
+            onclick="setWorkflowView('consulate')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition-all"
+          >
+            Consulate & Embassy View
+          </button>
+          <button
+            type="button"
+            id="btnApplicantView"
+            onclick="setWorkflowView('applicant')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all"
+          >
+            Applicant Submission View
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Step Visual Flow -->
+      <div class="grid md:grid-cols-3 gap-6" id="workflowCards">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. CORE CAPABILITIES BENTO GRID                                       -->
+  <!-- ===================================================================== -->
+  <section id="platform" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+          Platform Capabilities
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">
+          Built for high-integrity consular operations.
+        </h2>
+        <p class="text-slate-600 mt-3 text-base sm:text-lg">
+          Every module is engineered to reduce manual verification bottlenecks, surface sophisticated document fraud, and integrate cleanly with sovereign systems.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Forensic Document Authentication</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Inspects PDF object layers, EXIF/XMP metadata, font substitutions, and pixel compression anomalies to catch forged stamps and altered bank balances instantly.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600/10 text-emerald-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">360° Applicant Intelligence Profiles</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Compiles a unified dossier timeline covering prior travel compliance, financial solvency ratios, verified employment ties, and sponsor relationships.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-amber-600/10 text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 9v4M12 17h.01" stroke-linecap="round" />
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">AI Triage & Risk Prioritization</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Automatically surfaces high-risk fraud patterns for immediate officer scrutiny while fast-tracking verified, low-risk dossiers during peak travel seasons.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-indigo-600/10 text-indigo-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="7" height="7" rx="1" />
+              <rect x="14" y="4" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <path d="M10 7.5h4M17.5 11v3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Cross-Document Consistency Engine</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Reconciles dates, names, salaries, flight PNRs, hotel stays, and invitation letters across 15+ uploaded files to flag subtle contradictions automatically.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-teal-600/10 text-teal-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 000 18M12 3a14 14 0 010 18" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Global Multi-Script OCR & Translation</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Reads 190+ passport formats and translates non-Latin civil, financial, and corporate documents into normalized consular briefs with side-by-side citations.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+              <circle cx="8" cy="6" r="2" fill="currentColor" />
+              <circle cx="16" cy="12" r="2" fill="currentColor" />
+              <circle cx="10" cy="18" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Zero-Disruption Government APIs</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Connects via REST/SOAP, supports SAML 2.0 / OIDC government SSO, and deploys in sovereign national clouds or air-gapped on-premise environments.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. JURISDICTION ROLLOUT & COVERAGE SECTION                            -->
+  <!-- ===================================================================== -->
+  <section id="jurisdictions" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+            Jurisdiction Rollout & Coverage
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">
+            Launching across the Schengen Area, expanding globally.
+          </h2>
+        </div>
+
+        <!-- Jurisdiction Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="setJurisdictionTab('schengen')"
+            id="tab-schengen"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all"
+          >
+            Phase 1: Schengen Area (29)
+          </button>
+          <button
+            type="button"
+            onclick="setJurisdictionTab('phase2')"
+            id="tab-phase2"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all"
+          >
+            Phase 2: Japan & Canada
+          </button>
+          <button
+            type="button"
+            onclick="setJurisdictionTab('global')"
+            id="tab-global"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all"
+          >
+            Global Standards
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Jurisdiction Content -->
+      <div id="jurisdictionContent">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SECURITY, DATA SOVEREIGNTY & COMPLIANCE SECTION                    -->
+  <!-- ===================================================================== -->
+  <section id="security" class="py-16 sm:py-24 bg-navy-900 bg-arch-grid text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-400">
+          Security & Data Sovereignty
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+          Engineered for diplomatic-grade confidentiality.
+        </h2>
+        <p class="text-slate-300 mt-3 text-base sm:text-lg">
+          Applicant biometrics, financial records, and passport data never leave your designated sovereign jurisdiction and are never used to train external AI models.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-navy-800/80 border border-slate-700/70">
+          <div class="font-mono text-xs text-emerald-400 mb-2">01 · DATA RESIDENCY</div>
+          <h3 class="font-display font-bold text-lg text-white">EU & National Sovereign Hosting</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Deploy in EU-only sovereign cloud regions (Frankfurt, Paris, Amsterdam) or directly inside ministry on-premise infrastructure.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-navy-800/80 border border-slate-700/70">
+          <div class="font-mono text-xs text-emerald-400 mb-2">02 · ZERO AI TRAINING</div>
+          <h3 class="font-display font-bold text-lg text-white">Zero-Retention & No PII Training</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Strict contractual and technical isolation ensures applicant PII is never retained beyond mission policy or used to train foundation models.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-navy-800/80 border border-slate-700/70">
+          <div class="font-mono text-xs text-emerald-400 mb-2">03 · CRYPTOGRAPHY</div>
+          <h3 class="font-display font-bold text-lg text-white">AES-256 & TLS 1.3 End-to-End</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            All documents and metadata are encrypted in transit and at rest with government-managed HSM encryption keys (BYOK).
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-navy-800/80 border border-slate-700/70">
+          <div class="font-mono text-xs text-emerald-400 mb-2">04 · ACCOUNTABILITY</div>
+          <h3 class="font-display font-bold text-lg text-white">Immutable Officer Audit Trails</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Every document view, forensic flag, and officer decision is cryptographically timestamped for parliamentary or judicial review.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-navy-800/80 border border-slate-700/70">
+          <div class="font-mono text-xs text-emerald-400 mb-2">05 · EXPLAINABLE AI</div>
+          <h3 class="font-display font-bold text-lg text-white">No Opaque Black-Box Denials</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Every anomaly flag cites exact page coordinates, metadata hashes, or cross-document mismatches so officers can verify evidence directly.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-navy-800/80 border border-slate-700/70">
+          <div class="font-mono text-xs text-emerald-400 mb-2">06 · REGULATORY ALIGNMENT</div>
+          <h3 class="font-display font-bold text-lg text-white">GDPR & EU AI Act Aligned</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Built to meet high-risk AI governance standards, human-oversight mandates, and data minimization principles under EU law.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. PROCUREMENT & DIPLOMATIC FAQ ACCORDION                             -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+          Procurement & Governance FAQ
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">
+          Questions from ministries & consular teams.
+        </h2>
+      </div>
+
+      <div class="space-y-3" id="faqAccordion">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. FINAL CTA SECTION                                                 -->
+  <!-- ===================================================================== -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-navy-900 bg-arch-grid p-8 sm:p-14 text-center text-white shadow-2xl border border-slate-800">
+        <span class="inline-block font-mono text-xs uppercase tracking-widest text-blue-300 px-3 py-1 rounded-full bg-navy-800 border border-blue-500/30 mb-5">
+          30-Day Consular Sandbox Pilot
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight max-w-2xl mx-auto">
+          Modernize your visa inspection workflow without surrendering sovereignty.
+        </h2>
+        <p class="text-slate-300 mt-4 max-w-2xl mx-auto text-base sm:text-lg">
+          Launch a zero-integration 30-day pilot with anonymized or live test dossiers for your embassy, consulate, or Ministry of Foreign Affairs.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            onclick="openBriefingModal()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-base shadow-lg transition-all"
+          >
+            Request Diplomatic Briefing
+          </button>
+          <a
+            href="#inspector"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-white font-semibold text-base transition-all"
+          >
+            Explore Live Inspector
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 11. INSTITUTIONAL FOOTER                                              -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2L3 6.5V12c0 5.25 3.84 9.74 9 11 5.16-1.26 9-5.75 9-11V6.5L12 2z" />
+                <path d="M8.5 12.2l2.3 2.3 4.8-5.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="font-display font-bold text-lg text-white">Clear Travel Inc.</span>
+          </div>
+          <p class="text-sm max-w-md leading-relaxed">
+            AI-powered document authenticity verification and 360° applicant intelligence infrastructure for embassies, consulates, and sovereign immigration authorities.
+          </p>
+          <p class="font-mono text-xs text-blue-400 pt-1">
+            Diplomatic & Procurement Desk: <a href="mailto:support@bordercentre.com" class="underline hover:text-blue-300">support@bordercentre.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-semibold text-white text-sm mb-3">Platform</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inspector" class="hover:text-white transition-colors">Live Consular Inspector</a></li>
+            <li><a href="#workflow" class="hover:text-white transition-colors">Dual-Sided Workflow</a></li>
+            <li><a href="#platform" class="hover:text-white transition-colors">Forensic Capabilities</a></li>
+            <li><a href="#jurisdictions" class="hover:text-white transition-colors">Schengen & Global Rollout</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-semibold text-white text-sm mb-3">Governance</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#security" class="hover:text-white transition-colors">EU Data Residency</a></li>
+            <li><a href="#security" class="hover:text-white transition-colors">GDPR & EU AI Act</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">Procurement FAQ</a></li>
+            <li><button type="button" onclick="openBriefingModal()" class="hover:text-white transition-colors">Schedule Briefing</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Clear Travel Inc. All rights reserved.</p>
+        <p class="text-center sm:text-right">
+          Clear Travel Inc. is an independent technology provider supporting sovereign government missions.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DIPLOMATIC BRIEFING MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div id="briefingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-blue-300">Government & Diplomatic Desk</span>
+          <h3 class="font-display font-bold text-lg">Request a Consular Briefing</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBriefingModal()"
+          aria-label="Close modal"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-navy-800 transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="briefingForm" onsubmit="handleBriefingSubmit(event)" class="p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Official Name & Title *</label>
+            <input type="text" required placeholder="e.g., Amb. Claire Moreau" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Government Entity / Mission *</label>
+            <input type="text" required placeholder="e.g., Ministry of Foreign Affairs" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Target Jurisdiction *</label>
+            <select required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="Schengen Member State">Schengen Member State (Phase 1)</option>
+              <option value="Japan">Japan (MOFA / eVISA)</option>
+              <option value="Canada">Canada (IRCC)</option>
+              <option value="Other">Other Sovereign Mission</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Est. Monthly Volume</label>
+            <select class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option>Under 5,000 applications / mo</option>
+              <option>5,000 – 25,000 applications / mo</option>
+              <option>25,000 – 100,000 applications / mo</option>
+              <option>100,000+ applications / mo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Official Government Email *</label>
+          <input type="email" required placeholder="name@diplomatie.gouv.fr" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Focus Area</label>
+          <select class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option>30-Day Consulate Sandbox Pilot</option>
+            <option>Forensic Bank Statement & Document Verification</option>
+            <option>EU Digital Visa (VAP) & VIS API Integration</option>
+            <option>On-Premise / Sovereign Cloud Architecture</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition-colors">
+          Submit Diplomatic Briefing Request
+        </button>
+      </form>
+
+      <!-- Modal Confirmation State -->
+      <div id="briefingSuccess" class="hidden p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h4 class="font-display font-bold text-xl text-navy-900">Briefing Request Received</h4>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Thank you. Our Government & Diplomatic Partnerships team will respond within 1 business day with proposed times and a sovereign security dossier.
+        </p>
+        <button type="button" onclick="closeBriefingModal()" class="px-6 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors">
+          Return to Platform
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl bg-navy-900 text-white text-sm shadow-2xl border border-slate-700 flex items-center gap-3">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMsg">Action logged.</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE APPLICATION SCRIPT                                        -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. LIVE INSPECTOR DOSSIER DATA
+    // -----------------------------------------------------------------------
+    const dossiers = [
+      {
+        id: 'SCH-2026-88419',
+        name: 'Elena Rostova',
+        nationality: 'United Kingdom (GBR)',
+        visaType: 'Schengen Type C · Tourism & Conference',
+        mission: 'Embassy of France / Netherlands',
+        statusLabel: 'Verified / Low Risk',
+        statusTone: 'emerald',
+        score: 98.6,
+        mrzValid: true,
+        solvency: '€14,820 Liquid (4.2x Req.)',
+        priorCompliance: '4 Prior Schengen Visas · 0 Overstays',
+        verifiedSignals: [
+          'Biometric passport ICAO 9303 MRZ checksum & optical security valid.',
+          '6-month bank statements show consistent payroll deposits from verified employer.',
+          'Schengen medical insurance policy (€50,000 coverage) confirmed active via insurer API.'
+        ],
+        discrepancies: [],
+        documents: [
+          {
+            name: 'Biometric Passport (Bio-Data Page)',
+            type: 'ICAO 9303 · PDF/JPEG',
+            status: 'verified',
+            hash: 'sha256:9f84c2...a19d',
+            checks: [
+              { label: 'MRZ Checksum & Expiry (>6 mos)', pass: true, detail: 'Valid until Aug 2031' },
+              { label: 'Pixel & Font Layer Forensics', pass: true, detail: 'No splice or clone artifacts' },
+              { label: 'Cross-Document Name Match', pass: true, detail: '100% match across 5 files' }
+            ]
+          },
+          {
+            name: '6-Month Bank Statements (Barclays UK)',
+            type: 'Native Bank PDF · 14 Pages',
+            status: 'verified',
+            hash: 'sha256:4b12e9...77c1',
+            checks: [
+              { label: 'PDF Metadata & Producer Signature', pass: true, detail: 'Original bank export · 0 post-edits' },
+              { label: 'Running Balance Math Audit', pass: true, detail: 'All 184 transactions reconcile' },
+              { label: 'Payroll Source Alignment', pass: true, detail: 'Matches employer letter (£5,400/mo)' }
+            ]
+          },
+          {
+            name: 'Employment & Leave Verification Letter',
+            type: 'Corporate PDF',
+            status: 'verified',
+            hash: 'sha256:7d31a0...e42b',
+            checks: [
+              { label: 'Corporate Registry Cross-Check', pass: true, detail: 'Active UK Companies House entity' },
+              { label: 'Leave Dates vs Flight Itinerary', pass: true, detail: '14-day window matches exactly' },
+              { label: 'Digital Signature Integrity', pass: true, detail: 'Valid HR domain certificate' }
+            ]
+          },
+          {
+            name: 'Travel Medical Insurance & Flight PNR',
+            type: 'Policy + Booking PDF',
+            status: 'verified',
+            hash: 'sha256:1c90f4...b83e',
+            checks: [
+              { label: 'Schengen €30,000 Minimum Coverage', pass: true, detail: '€50,000 policy active' },
+              { label: 'Return Flight PNR Status', pass: true, detail: 'Confirmed round-trip LHR ↔ CDG' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'SCH-2026-91042',
+        name: 'Marcus Vance',
+        nationality: 'South Africa (ZAF)',
+        visaType: 'Schengen Type C · Business',
+        mission: 'Consulate General of Germany',
+        statusLabel: 'Anomaly Flagged · Review Required',
+        statusTone: 'rose',
+        score: 41.2,
+        mrzValid: true,
+        solvency: 'Unverified (Balance Altered)',
+        priorCompliance: 'No Prior Schengen History',
+        verifiedSignals: [
+          'Passport bio-data page and MRZ checksum passed optical authenticity checks.',
+          'German trade fair invitation letter matches registered Messe Berlin organizer.'
+        ],
+        discrepancies: [
+          'HIGH RISK: Bank statement PDF shows post-export font layer modification on closing balance (edited via Adobe Illustrator).',
+          'MEDIUM RISK: Hotel reservation confirmation code could not be verified with booking provider.'
+        ],
+        documents: [
+          {
+            name: '6-Month Bank Statements',
+            type: 'PDF · 9 Pages',
+            status: 'flagged',
+            hash: 'sha256:e812b7...90aa',
+            checks: [
+              { label: 'PDF Metadata & Producer Signature', pass: false, detail: 'Modified in Adobe Illustrator 28.1 post-export' },
+              { label: 'Font & Vector Layer Forensics', pass: false, detail: 'Closing balance digits use mismatched font subset' },
+              { label: 'Running Balance Math Audit', pass: false, detail: 'Closing balance off by +€9,400 vs line items' }
+            ]
+          },
+          {
+            name: 'Hotel Reservation (Berlin Mitte)',
+            type: 'PDF · 2 Pages',
+            status: 'warning',
+            hash: 'sha256:3a44d1...55c9',
+            checks: [
+              { label: 'Booking Reference Validation', pass: false, detail: 'PNR code not found / cancelled' },
+              { label: 'Date Alignment with Flights', pass: true, detail: 'Dates align with arrival window' }
+            ]
+          },
+          {
+            name: 'Biometric Passport (Bio-Data Page)',
+            type: 'ICAO 9303 · JPEG',
+            status: 'verified',
+            hash: 'sha256:6c22f8...11d4',
+            checks: [
+              { label: 'MRZ Checksum & Expiry', pass: true, detail: 'Valid until Nov 2030' },
+              { label: 'Optical Tampering Scan', pass: true, detail: 'Clean image integrity' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'COR-2026-44108',
+        name: 'Kenji Takahashi',
+        nationality: 'Japan (JPN)',
+        visaType: 'Phase 2 Corridor · Canada TRV / Business',
+        mission: 'IRCC Regional Processing Hub',
+        statusLabel: 'Verified / Fast-Track Ready',
+        statusTone: 'emerald',
+        score: 96.8,
+        mrzValid: true,
+        solvency: 'CAD $38,500 Liquid (Verified)',
+        priorCompliance: 'Extensive G7 Travel History · 100% Compliant',
+        verifiedSignals: [
+          'Employer corporate registration confirmed in Tokyo National Tax Agency registry.',
+          'Multi-script Japanese bank statements translated and reconciled with zero discrepancies.',
+          'Prior US, UK, and Schengen travel stamps verified with consistent entry/exit chronology.'
+        ],
+        discrepancies: [],
+        documents: [
+          {
+            name: 'Biometric Passport & Travel History',
+            type: 'ICAO 9303 · Multi-Page',
+            status: 'verified',
+            hash: 'sha256:2f71c3...88e2',
+            checks: [
+              { label: 'MRZ & Biometric Chip Hash', pass: true, detail: '100% valid' },
+              { label: 'Prior Visa Stamp Chronology', pass: true, detail: 'No overstays detected' }
+            ]
+          },
+          {
+            name: 'Corporate Assignment & Financial Proof',
+            type: 'Japanese PDF · Auto-Translated',
+            status: 'verified',
+            hash: 'sha256:5e19a8...30f7',
+            checks: [
+              { label: 'Multi-Script OCR & Normalization', pass: true, detail: 'Translated to EN/FR with citations' },
+              { label: 'PDF Integrity & Metadata', pass: true, detail: 'Native export · 0 modifications' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeDossierIdx = 0;
+    let activeDocIdx = 0;
+
+    function renderDossierTabs() {
+      const container = document.getElementById('dossierTabs');
+      container.innerHTML = dossiers.map((d, idx) => {
+        const isActive = idx === activeDossierIdx;
+        const badgeColor = d.statusTone === 'emerald'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : 'bg-rose-100 text-rose-800 border-rose-200';
+        return `
+          <button
+            type="button"
+            onclick="selectDossier(${idx})"
+            class="text-left p-4 rounded-xl border transition-all ${
+              isActive
+                ? 'bg-navy-900 text-white border-navy-900 shadow-lg'
+                : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300 hover:bg-slate-50'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-display font-bold text-sm sm:text-base">${d.name}</span>
+              <span class="font-mono text-xs font-bold ${isActive ? (d.statusTone === 'emerald' ? 'text-emerald-400' : 'text-rose-400') : (d.statusTone === 'emerald' ? 'text-emerald-600' : 'text-rose-600')}">
+                ${d.score}/100
+              </span>
+            </div>
+            <div class="text-xs ${isActive ? 'text-slate-300' : 'text-slate-500'} truncate">${d.visaType}</div>
+            <div class="mt-2.5 inline-block px-2 py-0.5 rounded-full text-[11px] font-medium border ${
+              isActive
+                ? (d.statusTone === 'emerald' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border-rose-500/30')
+                : badgeColor
+            }">
+              ${d.statusLabel}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderWorkbench() {
+      const d = dossiers[activeDossierIdx];
+      document.getElementById('wbDossierId').textContent = `DOSSIER #${d.id}`;
+      document.getElementById('auditLogBox').classList.add('hidden');
+
+      // Left Column: 360 Profile
+      const scoreColor = d.statusTone === 'emerald' ? 'text-emerald-600' : 'text-rose-600';
+      const barColor = d.statusTone === 'emerald' ? 'bg-emerald-500' : 'bg-rose-500';
+      document.getElementById('wbProfileCol').innerHTML = `
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">360° Applicant Profile</span>
+          <h3 class="font-display font-bold text-xl text-navy-900 mt-0.5">${d.name}</h3>
+          <p class="text-xs text-slate-500 mt-0.5">${d.nationality}</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold text-slate-700">Authenticity Score</span>
+            <span class="font-mono font-bold ${scoreColor}">${d.score} / 100</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${d.score}%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="text-slate-400 font-mono uppercase text-[10px]">Visa Category</div>
+            <div class="font-semibold text-slate-800 mt-0.5">${d.visaType}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono uppercase text-[10px]">Destination Mission</div>
+            <div class="font-semibold text-slate-800 mt-0.5">${d.mission}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono uppercase text-[10px]">Passport MRZ Validation</div>
+            <div class="inline-flex items-center gap-1.5 mt-0.5 text-emerald-700 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> ICAO 9303 Valid
+            </div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono uppercase text-[10px]">Financial Solvency</div>
+            <div class="font-semibold text-slate-800 mt-0.5">${d.solvency}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono uppercase text-[10px]">Prior Visa Compliance</div>
+            <div class="font-semibold text-slate-800 mt-0.5">${d.priorCompliance}</div>
+          </div>
+        </div>
+      `;
+
+      // Middle Column: Document List
+      document.getElementById('wbDocList').innerHTML = d.documents.map((doc, idx) => {
+        const selected = idx === activeDocIdx;
+        const statusBadge = doc.status === 'verified'
+          ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-100 text-emerald-800">VERIFIED</span>'
+          : doc.status === 'flagged'
+            ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-100 text-rose-800">TAMPERED</span>'
+            : '<span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-100 text-amber-800">REVIEW</span>';
+
+        return `
+          <button
+            type="button"
+            onclick="selectDocument(${idx})"
+            class="w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+              selected
+                ? 'bg-white border-blue-600 ring-2 ring-blue-600/15 shadow-sm'
+                : 'bg-white/70 border-slate-200 hover:bg-white hover:border-slate-300'
+            }"
+          >
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold text-navy-900 truncate">${doc.name}</div>
+              <div class="text-[11px] text-slate-500 font-mono">${doc.type}</div>
+            </div>
+            ${statusBadge}
+          </button>
+        `;
+      }).join('');
+
+      // Middle Column: Forensic Inspector
+      const doc = d.documents[activeDocIdx];
+      document.getElementById('wbForensicPanel').innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-blue-600 font-semibold">Backend Forensic Checks</div>
+            <div class="font-display font-bold text-sm text-navy-900">${doc.name}</div>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400">${doc.hash}</span>
+        </div>
+        <div class="space-y-2.5">
+          ${doc.checks.map(c => `
+            <div class="flex items-start gap-2.5 text-xs">
+              <span class="mt-0.5 w-4 h-4 rounded-full shrink-0 flex items-center justify-center ${c.pass ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                ${c.pass ? '✓' : '!'}
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">${c.label}</div>
+                <div class="text-slate-500">${c.detail}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Right Column: AI Consular Brief
+      document.getElementById('wbBriefCol').innerHTML = `
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-blue-600 font-semibold">AI Consular Brief</span>
+          <h4 class="font-display font-bold text-base text-navy-900 mt-0.5">Executive Verification Summary</h4>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Verified Signals</div>
+          <ul class="space-y-1.5 text-xs text-slate-600">
+            ${d.verifiedSignals.map(s => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">•</span><span>${s}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        ${d.discrepancies.length > 0 ? `
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+            <div class="text-xs font-semibold text-rose-800 uppercase tracking-wider">Detected Discrepancies</div>
+            <ul class="space-y-1.5 text-xs text-rose-900">
+              ${d.discrepancies.map(f => `<li class="flex items-start gap-2"><span class="font-bold">!</span><span>${f}</span></li>`).join('')}
+            </ul>
+          </div>
+        ` : `
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+            <strong>Zero Discrepancies Detected:</strong> All uploaded files passed forensic integrity and cross-document consistency checks.
+          </div>
+        `}
+      `;
+    }
+
+    function selectDossier(idx) {
+      activeDossierIdx = idx;
+      activeDocIdx = 0;
+      renderDossierTabs();
+      renderWorkbench();
+    }
+
+    function selectDocument(idx) {
+      activeDocIdx = idx;
+      renderWorkbench();
+    }
+
+    function logOfficerDecision(actionText, tone) {
+      const d = dossiers[activeDossierIdx];
+      const now = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      const logBox = document.getElementById('auditLogBox');
+      logBox.classList.remove('hidden');
+      logBox.innerHTML = `
+        <div class="text-emerald-400">[AUDIT LOGGED · HUMAN-IN-THE-LOOP]</div>
+        <div>Dossier: ${d.id} (${d.name})</div>
+        <div>Action: ${actionText}</div>
+        <div>Timestamp: ${now}</div>
+      `;
+      showToast(`${d.name}: ${actionText}`, tone);
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. DUAL-SIDED WORKFLOW TOGGLE
+    // -----------------------------------------------------------------------
+    const workflowData = {
+      consulate: [
+        {
+          step: '01',
+          title: 'Zero-Noise Digital Intake',
+          desc: 'Receive only complete, legible dossiers. Our AI pre-checks photo compliance, passport validity, and required annexures before files ever enter your queue.'
+        },
+        {
+          step: '02',
+          title: 'Autonomous Backend Forensics',
+          desc: 'Every uploaded PDF, bank statement, and invitation letter undergoes metadata inspection, font-layer tampering detection, and institutional cross-validation.'
+        },
+        {
+          step: '03',
+          title: '360° Profile & Sovereign Decision',
+          desc: 'Consular officers inspect a structured risk-scored brief, drill into flagged evidence, and record final visa adjudication synced via API to national systems.'
+        }
+      ],
+      applicant: [
+        {
+          step: '01',
+          title: 'Guided Mobile & Web Upload',
+          desc: 'Applicants follow a dynamic checklist tailored to their Schengen, Japan, or Canada visa category—uploading passports and supporting documents in minutes.'
+        },
+        {
+          step: '02',
+          title: 'Instant Quality & Completeness Check',
+          desc: 'Real-time OCR validates passport MRZ lines, flags blurry scans, and confirms required coverage (e.g., €30,000 Schengen medical insurance) before submission.'
+        },
+        {
+          step: '03',
+          title: 'Encrypted Delivery to Mission',
+          desc: 'The verified digital dossier is encrypted end-to-end and routed directly to the designated embassy or consulate, reducing avoidable delays and re-submissions.'
+        }
+      ]
+    };
+
+    function setWorkflowView(view) {
+      const btnC = document.getElementById('btnConsulateView');
+      const btnA = document.getElementById('btnApplicantView');
+      if (view === 'consulate') {
+        btnC.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition-all';
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all';
+      } else {
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition-all';
+        btnC.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all';
+      }
+
+      document.getElementById('workflowCards').innerHTML = workflowData[view].map(item => `
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy-900 text-white font-mono text-sm font-bold mb-4">
+              ${item.step}
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900">${item.title}</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. JURISDICTION ROLLOUT TABS
+    // -----------------------------------------------------------------------
+    function setJurisdictionTab(tab) {
+      ['schengen', 'phase2', 'global'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all';
+        }
+      });
+
+      const container = document.getElementById('jurisdictionContent');
+      if (tab === 'schengen') {
+        const states = ['France', 'Germany', 'Netherlands', 'Italy', 'Spain', 'Switzerland', 'Sweden', 'Austria'];
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+              <div>
+                <span class="font-mono text-xs text-emerald-600 font-semibold uppercase">Phase 1 · Launch Focus</span>
+                <h3 class="font-display font-bold text-2xl text-navy-900 mt-1">All 29 Schengen Member States</h3>
+                <p class="text-sm text-slate-600 mt-1">Aligned with Schengen Visa Code (EC 810/2009), VIS & EES compatibility, and the EU Digital Visa Platform (EU VAP) transition.</p>
+              </div>
+              <span class="self-start lg:self-center px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-semibold">
+                EU DATA RESIDENCY READY
+              </span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6">
+              ${states.map(s => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                  <span class="font-semibold text-sm text-navy-900">${s}</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                </div>
+              `).join('')}
+              <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-center">
+                <span class="font-semibold text-sm text-blue-700">+21 Schengen States</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'phase2') {
+        container.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-3">
+              <span class="font-mono text-xs text-blue-600 font-semibold uppercase">Phase 2 Expansion · Asia-Pacific</span>
+              <h3 class="font-display font-bold text-2xl text-navy-900">Japan (MOFA & Diplomatic Missions)</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Designed to complement Japan's eVISA modernization, Certificate of Eligibility (CoE) workflows, and high-volume tourist & business financial verification with native Japanese multi-script OCR.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono text-slate-600">
+                <span class="px-2.5 py-1 rounded bg-slate-100">eVISA Workflow</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100">CoE Cross-Check</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100">JP/EN Normalization</span>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-3">
+              <span class="font-mono text-xs text-blue-600 font-semibold uppercase">Phase 2 Expansion · North America</span>
+              <h3 class="font-display font-bold text-2xl text-navy-900">Canada (IRCC & High-Volume Permits)</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Built for Temporary Resident Visas (TRV), study permits, and work permits—focusing on automated proof-of-funds forensics, LOA verification, and high-volume backlog triage.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono text-slate-600">
+                <span class="px-2.5 py-1 rounded bg-slate-100">TRV & Study Permits</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100">Proof-of-Funds Forensics</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100">Backlog Triage</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm grid md:grid-cols-3 gap-6">
+            <div>
+              <h4 class="font-display font-bold text-navy-900">ICAO Doc 9303</h4>
+              <p class="text-sm text-slate-600 mt-1">Full machine-readable travel document (MRTD) and ePassport verification across 190+ issuing nations.</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-navy-900">Configurable Rulesets</h4>
+              <p class="text-sm text-slate-600 mt-1">Each ministry defines its own solvency thresholds, document checklists, and risk escalation triggers.</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-navy-900">Sovereign Interoperability</h4>
+              <p class="text-sm text-slate-600 mt-1">Standards-based REST/SOAP APIs and SAML 2.0 SSO ready for national border and visa registries.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. FAQ ACCORDION
+    // -----------------------------------------------------------------------
+    const faqs = [
+      {
+        q: 'Does Clear Travel AI make visa approval or rejection decisions?',
+        a: 'No. Clear Travel Inc. strictly operates as a human-in-the-loop verification and consular intelligence platform. Our AI authenticates documents, flags discrepancies, and compiles a 360° profile, while 100% of final visa adjudication remains exclusively with authorized human consular officers.'
+      },
+      {
+        q: 'How does the backend verify the authenticity of uploaded documents like bank statements and employment letters?',
+        a: 'Our forensic engine inspects raw PDF object structures, producer metadata, font subset consistency, and pixel compression layers to detect post-export alterations. It also runs mathematical balance audits and cross-validates corporate entities, insurance policies, and travel bookings.'
+      },
+      {
+        q: 'Where is sensitive applicant data hosted, and is it compliant with GDPR and national sovereignty laws?',
+        a: 'All data is hosted in designated regional sovereign environments (such as EU-only cloud regions for Schengen missions) or deployed on-premise within ministry infrastructure. We enforce strict zero-retention policies and never use applicant PII to train external AI models.'
+      },
+      {
+        q: 'Can Clear Travel integrate with our existing consulate software and Schengen VIS infrastructure?',
+        a: 'Yes. Clear Travel provides secure REST/SOAP APIs, webhook triggers, and SAML 2.0 / OIDC single sign-on so verified dossiers and forensic scores sync directly into national visa management systems and VIS/EU VAP workflows without disrupting existing operations.'
+      },
+      {
+        q: 'What is the deployment timeline for a pilot at a single consulate or regional mission?',
+        a: 'A zero-integration 30-day sandbox pilot can be provisioned in under 5 business days using our web-based Consular Workbench. Full API-integrated regional deployments typically complete within 6 to 10 weeks.'
+      }
+    ];
+
+    function renderFaqs() {
+      document.getElementById('faqAccordion').innerHTML = faqs.map((item, idx) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleFaq(${idx})"
+            class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-100/80 transition-colors"
+          >
+            <span class="font-display font-semibold text-sm sm:text-base text-navy-900">${item.q}</span>
+            <svg id="faq-icon-${idx}" class="w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3 bg-white">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. MODAL, MOBILE MENU & TOAST HELPERS
+    // -----------------------------------------------------------------------
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function openBriefingModal() {
+      document.getElementById('briefingForm').classList.remove('hidden');
+      document.getElementById('briefingSuccess').classList.add('hidden');
+      document.getElementById('briefingModal').classList.remove('hidden');
+    }
+
+    function closeBriefingModal() {
+      document.getElementById('briefingModal').classList.add('hidden');
+    }
+
+    function handleBriefingSubmit(e) {
+      e.preventDefault();
+      document.getElementById('briefingForm').classList.add('hidden');
+      document.getElementById('briefingSuccess').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    let toastTimer;
+    function showToast(msg, tone = 'emerald') {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toastDot');
+      document.getElementById('toastMsg').textContent = msg;
+      dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${
+        tone === 'emerald' ? 'bg-emerald-400' : tone === 'amber' ? 'bg-amber-400' : 'bg-rose-400'
+      }`;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById('briefingModal').addEventListener('click', function (e) {
+      if (e.target === this) closeBriefingModal();
+    });
+
+    // Initialize interactive sections on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDossierTabs();
+      renderWorkbench();
+      setWorkflowView('consulate');
+      setJurisdictionTab('schengen');
+      renderFaqs();
+    });
+  </script>
+</body>
+</html>
